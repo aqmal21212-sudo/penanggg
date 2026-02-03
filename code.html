@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Penang Trip Invitation 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #cce7ff);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0.8; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Pages */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 15px;
+  box-sizing: border-box;
+}
+
+.page.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.4em; }
+
+p {
+  font-size: 1em;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+
+.btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  background: #ff5fa2;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #ff3f8e;
+}
+
+.bottom-right {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+a {
+  color: #ff3f8e;
+  font-weight: bold;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<span class="heart" style="left:10%">💖</span>
+<span class="heart" style="left:25%; animation-delay:2s">💕</span>
+<span class="heart" style="left:40%; animation-delay:4s">💗</span>
+<span class="heart" style="left:55%; animation-delay:1s">💞</span>
+<span class="heart" style="left:70%; animation-delay:3s">💘</span>
+<span class="heart" style="left:85%; animation-delay:5s">❤️</span>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="card">
+    <h1>💌 Invitation for a Trip to Penang 💌</h1>
+    <p>with</p>
+    <h2>Mr. Aqmal 💙</h2>
+    <p>
+      I planned this with love,  
+      because every moment is better when it’s with you 🥰
+    </p>
+    <button class="btn" onclick="go(2)">Continue 💕</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="card">
+    <h2>✨ Penang Itinerary 🎆💖</h2>
+
+    <p><b>📅 10/2</b></p>
+    <p>10:50am – Train to Butterworth 🚆</p>
+    <p>12:30pm – Lunch at Penang Sentral 🍴</p>
+    <p>2:00pm – Ferry ⛴️</p>
+    <p>2:30pm – Grab & check in 🚕</p>
+    <p>4:30pm – Grab to Revbike 🛵</p>
+    <p>5:30pm – Ride to Batu Ferringhi 🏍️</p>
+    <p>8:30pm – Dinner 🍽️</p>
+
+    <p><b>📅 11/2</b></p>
+    <p>Breakfast ☀️</p>
+    <p>Bukit Bendera ⛰️</p>
+    <p>Lunch Hameediyah 🍴</p>
+    <p>Street art 🎨</p>
+    <p>Pool / Beach 🌅</p>
+    <p>Dinner Padang Kota 🍽️</p>
+
+    <p><b>📅 12/2</b></p>
+    <p>Breakfast 🍴</p>
+    <p>Ferry ⛴️</p>
+    <p>Back to KL 😭</p>
+  </div>
+
+  <div class="bottom-right">
+    <button class="btn" onclick="go(3)">Continue 💖</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="card">
+    <h2>👗 Our Dress Code 💕</h2>
+
+    <p><b>📅 10/2</b></p>
+    <p>Campus – Random ❓</p>
+    <p>Hotel – Black & White ⚫⚪</p>
+
+    <p><b>📅 11/2</b></p>
+    <p>Bukit Bendera – Blue 💙</p>
+
+    <p><b>📅 12/2</b></p>
+    <p>Ferry – Random ❓</p>
+  </div>
+
+  <div class="bottom-right">
+    <button class="btn" onclick="go(4)">Continue 💘</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="card">
+    <h1>💖 For More Inquiries 💖</h1>
+    <p>Can contact your baby anytime 💕💕💕</p>
+    <p>
+      <a href="https://wa.me/60126247107" target="_blank">
+        WhatsApp Me 💌
+      </a>
+    </p>
+    <p>
+      This trip is just one small plan,  
+      but my love for you is a long-term commitment 🥹💗
+    </p>
+  </div>
+</div>
+
+<script>
+function go(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+}
+</script>
+
+</body>
+</html>
